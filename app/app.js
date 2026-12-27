@@ -1012,6 +1012,31 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 
+/* ---------------------------------------------------------------- views */
+
+const toolsView = document.getElementById('toolsView');
+const viewTabs = Array.from(document.querySelectorAll('.view-tab'));
+
+function setView(view) {
+  for (const tab of viewTabs) {
+    const on = tab.dataset.view === view;
+    tab.classList.toggle('active', on);
+    tab.setAttribute('aria-selected', String(on));
+  }
+  el.layout.hidden = view !== 'write';
+  toolsView.hidden = view !== 'tools';
+  if (view === 'tools' && window.WT && window.WT.init) window.WT.init();
+}
+
+for (const tab of viewTabs) {
+  tab.addEventListener('click', () => setView(tab.dataset.view));
+}
+
+window.notepad = {
+  draft: () => el.editor.value,
+  toast,
+};
+
 /* ----------------------------------------------------------------- boot */
 
 buildGuide();

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Article Notepad — no padding</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tools/tools.css">
 </head>
 <body>
 <header class="topbar">
@@ -13,6 +14,10 @@
     <span class="brand-name">Article Notepad</span>
     <span class="brand-sub">no padding</span>
   </div>
+  <nav class="views" role="tablist" aria-label="Views">
+    <button class="view-tab active" data-view="write" role="tab" aria-selected="true">Write</button>
+    <button class="view-tab" data-view="tools" role="tab" aria-selected="false">Tools</button>
+  </nav>
   <div class="topstats" id="topstats">
     <span><b id="statWords">0</b> words</span>
     <span><b id="statRead">0</b> min read</span>
@@ -78,6 +83,16 @@
   </aside>
 </main>
 
+<section class="tools" id="toolsView" hidden>
+  <aside class="tool-nav">
+    <input class="tool-search" id="toolSearch" type="search" placeholder="Search 35 tools" aria-label="Search tools">
+    <div class="tool-list" id="toolList"></div>
+  </aside>
+  <section class="tool-work">
+    <div class="tool-panel" id="toolPanel"></div>
+  </section>
+</section>
+
 <div class="modal" id="guideModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
     <header class="modal-head">
@@ -110,6 +125,12 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
+<script src="tools/core.js"></script>
+<script src="tools/rewrite.js"></script>
+<script src="tools/checks.js"></script>
+<script src="tools/generators.js"></script>
+<script src="tools/converters.js"></script>
+<script src="tools/ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

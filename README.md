@@ -9,6 +9,10 @@ A writing notepad for articles that says more with fewer words. It drafts, count
 PORT=8080 ./run.sh    # any other port
 ```
 
+**Live:** [open the app](https://htmlpreview.github.io/?https://github.com/rumeshprasanga66-boop/article-notepad/blob/main/app/index.html) — it renders straight from this repo, no hosting setup needed.
+
+GitHub Pages is wired up in `.github/workflows/pages.yml`: enable Pages in Settings → Pages (the workflow token cannot create the site itself), and every push to `main` publishes `app/` as the site.
+
 No build step and no dependencies. The app is plain HTML, CSS, and JavaScript; drafts are saved in the browser's local storage.
 
 The root `index.html` redirects to `app/`, so GitHub Pages can serve the repo from the branch root without extra configuration.

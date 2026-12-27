@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Notepad — no padding</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✎</span>
+    <span class="brand-name">Article Notepad</span>
+    <span class="brand-sub">no padding</span>
+  </div>
+  <div class="topstats" id="topstats">
+    <span><b id="statWords">0</b> words</span>
+    <span><b id="statRead">0</b> min read</span>
+    <span><b id="statPad">0</b>% filler</span>
+  </div>
+  <div class="topactions">
+    <button class="btn primary" id="scanBtn" title="Check the draft for padding and AI tells (Ctrl/Cmd + Enter)">Check</button>
+    <button class="btn" id="focusBtn" title="Hide the shelves and the panel">Focus</button>
+    <button class="btn" id="guideBtn" title="The 26 patterns and the padding cuts">Rules</button>
+    <button class="btn" id="exportBtn" title="Download this article as Markdown">Export</button>
+  </div>
+</header>
+
+<main class="layout" id="layout">
+  <aside class="shelf">
+    <div class="shelf-head">
+      <h2>Articles</h2>
+      <button class="icon-btn" id="newBtn" title="New article">+</button>
+    </div>
+    <ul class="shelf-list" id="shelfList"></ul>
+    <div class="shelf-foot">
+      <label class="file-label">
+        Import draft
+        <input type="file" id="importInput" accept=".md,.markdown,.txt" hidden>
+      </label>
+    </div>
+  </aside>
+
+  <section class="sheet">
+    <div class="sheet-inner">
+      <input class="title-input" id="titleInput" placeholder="Untitled article" spellcheck="false" aria-label="Article title">
+      <textarea class="editor" id="editor" placeholder="Start with the point. What happened, for whom, and what the reader should do about it." spellcheck="true" aria-label="Article body"></textarea>
+    </div>
+  </section>
+
+  <aside class="rail">
+    <div class="verdict" id="verdict">
+      <div class="verdict-score"><span id="scoreNum">—</span><small>/100</small></div>
+      <div class="verdict-text">
+        <strong id="verdictLabel">No draft yet</strong>
+        <p id="verdictNote">Write or paste an article, then press Check.</p>
+      </div>
+    </div>
+
+    <div class="meter-block">
+      <div class="meter-head">
+        <span>Filler</span>
+        <span id="fillerCount">0 hits</span>
+      </div>
+      <div class="meter"><div class="meter-fill" id="fillerFill"></div></div>
+    </div>
+
+    <div class="rail-actions">
+      <button class="btn small" id="trimBtn" title="Remove listed filler words and phrases">Trim filler</button>
+      <button class="btn small" id="copyBtn" title="Copy the article text">Copy</button>
+    </div>
+
+    <div class="issues-head">
+      <h2>Findings</h2>
+      <span id="issueCount" class="pill">0</span>
+    </div>
+    <div class="issues" id="issues"></div>
+  </aside>
+</main>
+
+<div class="modal" id="guideModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <header class="modal-head">
+      <h2 id="guideTitle">Rules</h2>
+      <button class="icon-btn" id="guideClose" aria-label="Close">×</button>
+    </header>
+    <div class="modal-body">
+      <section>
+        <h3>Cut these first</h3>
+        <ul class="cut-list">
+          <li><b>Framing.</b> "Before we dive in, let's set the stage."</li>
+          <li><b>Restated headings.</b> "Uptime" followed by "Uptime matters."</li>
+          <li><b>Significance claims.</b> "This marks a pivotal moment."</li>
+          <li><b>Reader instructions.</b> "As you can see", "It's worth noting that".</li>
+          <li><b>Empty emphasis.</b> "truly", "incredibly", "absolutely essential".</li>
+          <li><b>Redundant pairs.</b> "each and every", "first and foremost".</li>
+          <li><b>Meta about the piece.</b> "In this article, we will explore".</li>
+          <li><b>Padded closers.</b> "Only time will tell", "One thing is certain".</li>
+          <li><b>Twin conclusions.</b> Say it once, keep the stronger version.</li>
+        </ul>
+        <p class="fine">Keep hedges that carry real uncertainty, conditions, safety notes, and legal wording. A short sentence that lands is not padding.</p>
+      </section>
+      <section>
+        <h3>The 26 patterns</h3>
+        <div id="guidePatterns"></div>
+      </section>
+      <p class="fine">Patterns from <a href="https://github.com/blader/humanizer" target="_blank" rel="noreferrer">blader/humanizer</a> (MIT), drawn from Wikipedia's Signs of AI writing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

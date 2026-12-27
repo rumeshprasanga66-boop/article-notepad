@@ -11,6 +11,8 @@ PORT=8080 ./run.sh    # any other port
 
 No build step and no dependencies. The app is plain HTML, CSS, and JavaScript; drafts are saved in the browser's local storage.
 
+The root `index.html` redirects to `app/`, so GitHub Pages can serve the repo from the branch root without extra configuration.
+
 ## What it does
 
 - **Editor.** Title, body, word count, reading time, autosave, several articles in one shelf, Markdown export, Markdown/TXT import, focus mode.
@@ -45,6 +47,7 @@ To have an agent rewrite a draft, ask it to humanize the file or paste the text;
 ## Layout
 
 ```
+index.html            redirect to app/ for GitHub Pages
 app/index.html        markup for both views
 app/styles.css        notepad styles
 app/app.js            editor, storage, the 26 pattern detectors, filler list, scoring
